@@ -33,24 +33,33 @@ biztalk_antigravity/
 │       ├── frontend-design/SKILL.md        # UI 디자인 가이드 스킬
 │       └── karpathy-guidelines/SKILL.md    # LLM 코딩 행동 지침 스킬
 ├── .venv/                                  # Python 3.12 가상환경 (의존성 설치 완료)
+├── api/
+│   └── index.py                            # Vercel Serverless 진입점 (backend/main.py 래핑)
 ├── backend/
-│   ├── models/                             # (STEP 2 구현 예정)
-│   ├── prompts/                            # (STEP 2 구현 예정)
-│   ├── routers/                            # (STEP 2 구현 예정)
-│   ├── services/                           # (STEP 2 구현 예정)
+│   ├── main.py                             # FastAPI 앱, CORS, /health, 정적 페이지 라우팅
+│   ├── models/schemas.py                   # Pydantic 요청/응답 스키마
+│   ├── prompts/templates.py                # 수신 대상(4종)별 프롬프트 템플릿
+│   ├── routers/convert.py                  # POST /api/convert 라우터
+│   ├── services/tone_converter.py          # LangChain + Upstage Solar 연동
 │   └── requirements.txt                    # 최신 버전 명시 완료
 ├── frontend/
-│   ├── css/                                # (STEP 3 구현 예정)
-│   └── js/                                 # (STEP 3 구현 예정)
+│   ├── index.html                          # 업무 말투 변환기 메인 UI
+│   ├── css/style.css                       # 스타일시트
+│   └── js/app.js                           # API 연동 및 UI 제어
+├── plans/
+│   ├── frontend-and-deploy-plan.md         # 프론트엔드 보완·검증·배포 준비 계획서
+│   └── step3-frontend-plan.md              # STEP 3 구현 계획서
 ├── .env                                    # 환경 변수 (UPSTAGE_API_KEY 등, Git 제외)
 ├── .gitignore                              # Git 무시 목록 (.env, .venv/ 등 포함)
 ├── AGENTS.md                               # 프로젝트 개요 및 에이전트 작업 규칙
+├── requirements.txt                        # Vercel 배포용 루트 의존성 목록
+├── vercel.json                             # Vercel 프론트+백엔드 통합 라우팅 설정
 ├── 개요서_업무말투변환기.md                  # 서비스 개요 및 실습 흐름
 └── PRD_업무말투변환기.md                     # 상세 요구사항, API 명세, 구현 순서
 ```
 
 ### 목표 구현 구조 (`PRD_업무말투변환기.md` 기준)
-> STEP 1(환경 준비)은 완료되었으며, `backend/*.py`와 `frontend/*` 소스 파일은 STEP 2·3에서 생성합니다.
+> STEP 1(환경 준비), STEP 2(백엔드 구현), STEP 3(프론트엔드 구현) 파일 생성이 완료되었습니다.
 
 ```text
 biztalk_antigravity/
@@ -114,3 +123,9 @@ biztalk_antigravity/
 
 - **코드가 작업되면 작업된 것에 따라 모든 관련 문서도 같이 동기화한다.**
   - 대상 문서 예: `AGENTS.md`, `PRD_업무말투변환기.md`, `개요서_업무말투변환기.md` 등 변경된 코드(디렉토리 구조, API 명세, 의존성, 실행/배포 방법, 체크리스트)와 연관된 모든 문서
+
+## 6. plan 수립한 결과를 plans/ 폴더에 .md형식으로 저장해줘
+
+ **단계별 구현을 요청하면 먼저 단계별 plan markdown문서를 @plans/ 폴더아래에
+   작성바람  
+ ** plan을 작성하고 확인을 받으세요
